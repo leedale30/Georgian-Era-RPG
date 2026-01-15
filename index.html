@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Georgian Era RPG - 1750s Britain</title>
+    
+    <!-- Pixel Art Font for Dialogue -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #1a1a2e;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+        }
+
+        #game-container {
+            position: relative;
+            /* Crisp pixel rendering */
+            image-rendering: pixelated;
+            image-rendering: crisp-edges;
+        }
+
+        /* =============================================
+           DIALOGUE BOX STYLING
+           Uses "Press Start 2P" pixel font
+        ============================================= */
+        #dialogue-box {
+            display: none;
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 90%;
+            max-width: 700px;
+            background: linear-gradient(180deg, #2a2a4a 0%, #1a1a2e 100%);
+            border: 4px solid #8b7355;
+            border-radius: 8px;
+            padding: 20px 24px;
+            font-family: 'Press Start 2P', cursive;
+            font-size: 14px;
+            line-height: 1.8;
+            color: #f4e4bc;
+            text-shadow: 2px 2px 0 #000;
+            box-shadow: 
+                0 0 0 2px #5a4a3a,
+                inset 0 0 20px rgba(0,0,0,0.5);
+            z-index: 1000;
+        }
+
+        #dialogue-box::before {
+            content: '';
+            position: absolute;
+            top: -12px;
+            left: 20px;
+            width: 0;
+            height: 0;
+            border-left: 12px solid transparent;
+            border-right: 12px solid transparent;
+            border-bottom: 12px solid #8b7355;
+        }
+
+        #dialogue-text {
+            min-height: 60px;
+        }
+
+        #dialogue-prompt {
+            margin-top: 16px;
+            font-size: 10px;
+            color: #a0906a;
+            text-align: right;
+            animation: blink 1s step-end infinite;
+        }
+
+        @keyframes blink {
+            50% { opacity: 0; }
+        }
+
+        /* Speaker name styling */
+        .speaker-name {
+            color: #d4a574;
+            margin-bottom: 8px;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+    <div id="game-container">
+        <!-- Phaser canvas renders here -->
+        
+        <!-- Dialogue Overlay (DOM-based for easier styling) -->
+        <div id="dialogue-box">
+            <div class="speaker-name" id="speaker-name"></div>
+            <div id="dialogue-text"></div>
+            <div id="dialogue-prompt">▼ Press SPACE</div>
+        </div>
+    </div>
+
+    <!-- Phaser 3 CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/phaser@3.80.1/dist/phaser.min.js"></script>
+    
+    <!-- Game Modules -->
+    <script type="module" src="src/main.js"></script>
+</body>
+</html>
